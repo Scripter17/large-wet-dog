@@ -2,12 +2,12 @@
 
 use super::*;
 
-/// Embed URL matcher.
+/// URL matcher.
 static URL: LazyLock<Regex> = LazyLock::new(|| RegexBuilder::new(r"^https?://(?:www\.)?vxtwitter\.com/([^/]+/status/\d+)(/p\d)?").case_insensitive(true).build().expect("???"));
 
 
 
-/// If the [`Embed`] is [`EmbedClass::VxTwitter1Of1`], its URL's ID.
+/// If the [`Embed`] is [`EmbedClass::VxTwitterP1Of1`], its URL's ID.
 pub(super) fn vx_twitter_1_of_1_embed(embed: &Embed) -> Option<Cow<'_, str>> {
     if vx_twitter_1_of_2_embed(embed).is_some() {
         return None;
@@ -20,7 +20,7 @@ pub(super) fn vx_twitter_1_of_1_embed(embed: &Embed) -> Option<Cow<'_, str>> {
     embed.url.as_deref().and_then(vx_twitter_p1_url)
 }
 
-/// If the [`Embed`] is [`EmbedClass::VxTwitter1Of2`], its URL's ID.
+/// If the [`Embed`] is [`EmbedClass::VxTwitterP1Of2`], its URL's ID.
 pub(super) fn vx_twitter_1_of_2_embed(embed: &Embed) -> Option<Cow<'_, str>> {
     for component in &embed.components {
         if let Component::Container(container) = component {
@@ -35,7 +35,7 @@ pub(super) fn vx_twitter_1_of_2_embed(embed: &Embed) -> Option<Cow<'_, str>> {
     None
 }
 
-/// If the [`Embed`] is [`EmbedClass::VxTwitter2Of2`], its URL's ID.
+/// If the [`Embed`] is [`EmbedClass::VxTwitterP2Of2`], its URL's ID.
 pub(super) fn vx_twitter_2_of_2_embed(embed: &Embed) -> Option<Cow<'_, str>> {
     for component in &embed.components {
         if let Component::Container(container) = component {
@@ -56,20 +56,20 @@ pub(super) fn vx_twitter_2_of_2_embed(embed: &Embed) -> Option<Cow<'_, str>> {
 pub(super) fn vx_twitter_p1_url(url: &str) -> Option<Cow<'_, str>> {
     let captures = URL.captures(url)?;
 
-    if captures.get(2).is_some_and(|x| x.as_str() == "/p2") {
-        return None;
+    if captures.get(2).is_none_or(|x| x.as_str() == "/p1") {
+        return Some(captures.get(1)?.as_str().into());
     }
 
-    Some(captures.get(1)?.as_str().into())
+    None
 }
 
-/// If the URL is [`UrlClass::VxTwitterP2`], its ID.
+/// If the URL is a vxtwitter.com page 2, its ID.
 pub(super) fn vx_twitter_p2_url(url: &str) -> Option<Cow<'_, str>> {
     let captures = URL.captures(url)?;
 
-    if captures.get(2).is_none_or(|x| x.as_str() == "/p1") {
-        return None;
+    if captures.get(2).is_some_and(|x| x.as_str() == "/p2") {
+        return Some(captures.get(1)?.as_str().into());
     }
 
-    Some(captures.get(1)?.as_str().into())
+    None
 }

@@ -2,7 +2,7 @@
 
 use super::*;
 
-/** Embed URL matcher.        */ static URL         : LazyLock<Regex> = LazyLock::new(|| RegexBuilder::new(r"^https?://(?:www\.)?(?:x|twitter)\.com/([^/]+/status/\d+)"                                                                                                            ).case_insensitive(true).build().expect("???"));
+/** URL matcher.              */ static URL         : LazyLock<Regex> = LazyLock::new(|| RegexBuilder::new(r"^https?://(?:www\.)?(?:x|twitter)\.com/([^/]+/status/\d+)"                                                                                                            ).case_insensitive(true).build().expect("???"));
 /** Fail description matcher. */ static FAIL_DESC   : LazyLock<Regex> = LazyLock::new(|| RegexBuilder::new(r"Age\\-restricted adult content\\. This content might not be appropriate for people under 18 years old\\. To view this media, you’ll need to log in to X\\. Learn more").case_insensitive(true).build().expect("???"));
 /** Fail image URL matcher.   */ static FAIL_IMG_URL: LazyLock<Regex> = LazyLock::new(|| RegexBuilder::new(r"/(media-preview|tweet_video_thumb)/"                                                                                                                                  ).case_insensitive(true).build().expect("???"));
 

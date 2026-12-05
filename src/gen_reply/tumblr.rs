@@ -2,14 +2,14 @@
 
 use super::*;
 
-/// Embed URL matcher.
+/// URL matcher.
 static URL: LazyLock<Regex> = LazyLock::new(|| RegexBuilder::new(r"^https?://(?:www\.|([^.]+)\.)?tumblr\.com/((?:[^/]+/)?\d+)" ).case_insensitive(true).build().expect("???"));
 
 
 
 /// If the [`Embed`] is [`EmbedClass::GoodTumblr`], its URL's ID.
 pub(super) fn good_tumblr_embed(embed: &Embed) -> Option<Cow<'_, str>> {
-    if embed.timestamp.is_some() {
+    if embed.timestamp.is_none() && embed.author.is_none() {
         return None;
     }
 
